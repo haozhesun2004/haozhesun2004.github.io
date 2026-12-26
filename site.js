@@ -1,0 +1,109 @@
+const $ = q=>document.querySelector(q)
+const $$ = q=>[...document.querySelectorAll(q)]
+const store = {
+  get(key, fallback){try{return JSON.parse(localStorage.getItem('hz-'+key))??fallback}catch{return fallback}},
+  set(key,val){try{localStorage.setItem('hz-'+key,JSON.stringify(val))}catch{}}
+}
+const root=document.documentElement
+$('#night').onclick=()=>{
+  root.dataset.theme = root.dataset.theme==='dark'?'light':'dark'
+  try{localStorage.setItem('hz-theme',root.dataset.theme)}catch{}
+}
+
+const notes=window.hzSearch
+const active=$('[data-reading]')?.dataset.reading
+const series=notes.find(n=>n.slug===active)?.series
+if(active && series)store.set('reading-'+series,active)
+function continueReading(){
+  const start=$('#begin')
+  if(!start) return
+  const key=start.dataset.series
+  const slug=store.get('reading-'+key,store.get('current',''))
+  const last=notes.find(n=>n.slug===slug && n.series===key)
+  if(last) {
+    start.href=last.slug+'.html'
+    start.querySelector('span').textContent='继续阅读'
+    start.title=last.title
+  }
+}
+window.addEventListener('pageshow',continueReading)
+continueReading()
+let filter='all'
+function updateList(){
+  const saved=new Set(store.get('saved',[]))
+  for(const b of $$('[data-mark]')){
+    b.setAttribute('aria-pressed',saved.has(b.dataset.mark))
+    b.title=saved.has(b.dataset.mark)?'取消收藏':'收藏本篇'
+  }
+  for(const el of $$('.entry')){
+    el.hidden=filter==='star'?!saved.has(el.dataset.id):filter!=='all'&&el.dataset.topic!==filter
+  }
+  if($('.empty'))$('.empty').hidden=$$('.entry:not([hidden])').length!==0
+  for(const b of $$('[data-filter]')) b.setAttribute('aria-pressed',b.dataset.filter===filter)
+  $('#only-saved')?.setAttribute('aria-pressed',filter==='star')
+}
+for(const b of $$('[data-mark]'))b.onclick=()=>{
+  const saved=new Set(store.get('saved',[]))
+  const key=b.dataset.mark
+  if(saved.has(key))saved.delete(key)
+  else saved.add(key)
+  store.set('saved',[...saved])
+  updateList()
+}
+for(const b of $$('[data-filter]'))b.onclick=()=>{filter=b.dataset.filter;updateList()}
+if($('#only-saved'))$('#only-saved').onclick=()=>{filter=filter==='star'?'all':'star';updateList()}
+window.addEventListener('pageshow',updateList)
+window.addEventListener('storage',updateList)
+updateList()
+
+const modal=$('#search'), input=$('#query'), out=$('#hits')
+function results(){
+  out.replaceChildren()
+  const key=input.value.trim().toLowerCase()
+  for(const n of notes) {
+    const text=n.text.replace(/\s+/g,' '), at=text.toLowerCase().indexOf(key)
+    if(key&&at<0&&![n.title,n.summary,n.topic,n.seriesName].join(' ').toLowerCase().includes(key)) continue
+    const row=document.createElement('a'),title=document.createElement('strong'),desc=document.createElement('span')
+    const label=n.kind==='collection'?'专题':n.seriesName
+    title.textContent=(label?label+' · ':'')+(n.chapter?String(n.chapter).padStart(2,'0')+'   ':'')+n.title
+    row.href=n.slug+'.html'
+    if(key&&at>=0) {
+      const start=Math.max(at-22,0),end=at+key.length
+      const mark=document.createElement('mark')
+      mark.textContent=text.slice(at,end)
+      desc.append((start?'…':'')+text.slice(start,at),mark,text.slice(end,end+34)+(text.length>end+34?'…':''))
+    }else desc.textContent=n.summary||text.slice(0,60)
+    row.append(title,desc)
+    out.append(row)
+  }
+  if(!out.children.length)out.textContent=key?'没有匹配的笔记，换一个关键词试试。':'还没有收录笔记。'
+}
+$('#find').onclick=()=>{input.value='';results();modal.showModal();input.focus()}
+input.oninput=results
+input.onkeydown=ev=>{
+  if(ev.isComposing)return
+  if(ev.key==='Escape'){ev.preventDefault();modal.close();return}
+  if(ev.key==='Enter')out.querySelector('a')?.click()
+  if(ev.key==='ArrowDown'){ev.preventDefault();out.querySelector('a')?.focus()}
+}
+out.onkeydown=ev=>{
+  if(!['ArrowDown','ArrowUp'].includes(ev.key))return
+  ev.preventDefault()
+  if(ev.key==='ArrowDown')ev.target.nextElementSibling?.focus()
+  else (ev.target.previousElementSibling||input).focus()
+}
+for(const button of $$('[data-dismiss]'))button.onclick=()=>button.closest('dialog').close()
+for(const dialog of $$('dialog'))dialog.onclick=ev=>{
+  const box=dialog.getBoundingClientRect()
+  if(ev.target===dialog&&(ev.clientX<box.left||ev.clientX>box.right||ev.clientY<box.top||ev.clientY>box.bottom))dialog.close()
+}
+
+document.addEventListener('keydown',ev=>{
+  if(ev.isComposing || document.querySelector('dialog[open]:not(#search)'))return
+  if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){
+    ev.preventDefault()
+    if(modal.open)modal.close()
+    else $('#find').click()
+  }
+})
+
