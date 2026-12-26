@@ -60,6 +60,19 @@ const modal=$('#search'), input=$('#query'), out=$('#hits')
 function results(){
   out.replaceChildren()
   const key=input.value.trim().toLowerCase()
+  const number=key.match(/^(?:公式|式)?\s*[（(]?(\d+\.\d+)[）)]?$/)?.[1]
+  const matches=number && notes.filter(n=>n.equations?.includes(number))
+  if(matches?.length){
+    for(const n of matches){
+      const row=document.createElement('a'),title=document.createElement('strong'),desc=document.createElement('span')
+      row.href=n.slug+'.html#eq-'+number
+      title.textContent=n.seriesName+' · 公式（'+number+'）'
+      desc.textContent='第 '+n.chapter+' 章　'+n.title
+      row.append(title,desc)
+      out.append(row)
+    }
+    return
+  }
   for(const n of notes) {
     const text=n.text.replace(/\s+/g,' '), at=text.toLowerCase().indexOf(key)
     if(key&&at<0&&![n.title,n.summary,n.topic,n.seriesName].join(' ').toLowerCase().includes(key)) continue
