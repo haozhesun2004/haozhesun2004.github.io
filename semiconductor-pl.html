@@ -4,7 +4,7 @@
 <link rel="icon" href="sun.svg" type="image/svg+xml">
 <script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem("hz-theme")||"light"}catch{}</script>
 <link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="site.css?v=e4cf0ebc5a">
-<script defer src="search.js?v=f18057765f"></script><script defer src="site.js?v=f69532aed2"></script></head>
+<script defer src="search.js?v=6f54b4caac"></script><script defer src="site.js?v=f69532aed2"></script></head>
 <body><a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap head"><a class="brand" href="index.html"><img src="sun.svg" width="40" height="36" alt="">Haozhe Sun</a>
 <button class="icon" id="menu" aria-expanded="false" aria-controls="main-nav" aria-label="展开导航"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-menu"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-close"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
@@ -13,10 +13,10 @@
 <button class="icon" id="night" aria-label="切换深浅色" title="切换深浅色"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-moon"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg></button></div></div></header>
 <main id="main" class="wrap">
       <div class="reading" data-reading="semiconductor-pl">
-        <aside><a class="side-title" href="notes.html#contents"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-list"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>笔记索引</a>
+        <aside><a class="side-title" href="excitons.html#contents"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-list"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>激子 · 目录</a>
         <a href="semiconductor-pl.html" aria-current="page"><small>01</small>半导体的光致发光谱</a></aside>
         <div class="text">
-          <div class="overline"><a href="notes.html">学习笔记</a><i></i>半导体光学</div>
+          <div class="overline"><a href="notes.html">学习笔记</a><i></i><a href="excitons.html#contents">激子</a><i></i>第 1 章</div>
           <h1>半导体的光致发光谱</h1><div class="byline"><span>孙浩哲</span><time>2026.12.27</time><button type="button" class="icon save" data-mark="semiconductor-pl" title="收藏本篇" aria-label="收藏半导体的光致发光谱" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-mark"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.8L5 21V4a1 1 0 0 1 1-1Z"/></svg></button></div>
           <details class="outline"><summary>本章目录</summary>
       <ol><li><a href="#自发辐射与光子数谱">自发辐射与光子数谱</a></li><li><a href="#直接带间复合">直接带间复合</a></li><li><a href="#激子的相对运动与质心运动">激子的相对运动与质心运动</a></li><li><a href="#激子的直接辐射与零声子线">激子的直接辐射与零声子线</a></li><li><a href="#声子辅助的激子复合">声子辅助的激子复合</a></li><li><a href="#声子辅助的间接带间复合">声子辅助的间接带间复合</a></li><li><a href="#吸收谱与发光谱的关系">吸收谱与发光谱的关系</a></li><li><a href="#实测光谱的展宽与温度提取">实测光谱的展宽与温度提取</a></li><li><a href="#变温光致发光谱的分析">变温光致发光谱的分析</a></li><li><a href="#声子边带的实验判据">声子边带的实验判据</a></li><li><a href="#小结">小结</a></li><li><a href="#参考文献">参考文献</a></li></ol></details><article><div class="markdown-preview-view markdown-rendered"><div class="el-p"><p>半导体吸收光子后，价带中的电子被激发到导带，价带中留下空穴。电子和空穴在弛豫过程中可以形成束缚态，即<strong>激子</strong>。光激发所产生的载流子或激子经辐射复合而发光，这一现象称为<strong>光致发光</strong>（photoluminescence，PL）。</p></div>
@@ -618,7 +618,7 @@ S_\pm\propto B_\pm\int_0^\infty
 <li>V. Funk 等，<a href="https://doi.org/10.1103/PhysRevResearch.3.L042019" class="external external-link">Spectral asymmetry of phonon sideband luminescence in monolayer and bilayer WSe₂<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>，<em>Physical Review Research</em> <strong>3</strong>, L042019 (2021)。图 1–4 和式（1）。</li>
 <li>Z. Li 等，<a href="https://doi.org/10.1038/s41467-019-10477-6" class="external external-link">Emerging photoluminescence from the dark-exciton phonon replica in monolayer WSe₂<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>，<em>Nature Communications</em> <strong>10</strong>, 2469 (2019)。图 1–3 及文中对衰减寿命的讨论。</li>
 </ol></div></div></article>
-          <div class="turn"><a href="notes.html#contents"><small>返回目录</small>笔记索引</a><a href="notes.html#contents"><small>返回目录</small>笔记索引</a></div>
+          <div class="turn"><a href="excitons.html#contents"><small>返回目录</small>激子</a><a href="excitons.html#contents"><small>返回目录</small>激子</a></div>
         </div>
       </div></main>
 <footer class="wrap"><span>© 2026 Haozhe Sun</span><span>孙浩哲 · haozhesun.com</span></footer>
