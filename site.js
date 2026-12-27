@@ -53,6 +53,19 @@ $('#night').onclick=()=>{
   try{localStorage.setItem('hz-theme',root.dataset.theme)}catch{}
 }
 
+const backToTop=$('#back-to-top')
+if(backToTop){
+  const title=$('.reading h1')
+  title.tabIndex=-1
+  new IntersectionObserver(([entry])=>{
+    backToTop.hidden=entry.isIntersecting || entry.boundingClientRect.top>0
+  }).observe(title)
+  backToTop.onclick=()=>{
+    window.scrollTo(0,0)
+    title.focus({preventScroll:true})
+  }
+}
+
 const notes=window.hzSearch
 const active=$('[data-reading]')?.dataset.reading
 const series=notes.find(n=>n.slug===active)?.series
