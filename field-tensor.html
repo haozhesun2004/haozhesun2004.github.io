@@ -2,13 +2,14 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>电磁场流形的构建 · Haozhe Sun</title><meta name="description" content="从四维势构造麦克斯韦方程，推导电磁场的拉格朗日密度与能动张量。">
 <link rel="icon" href="sun.svg" type="image/svg+xml">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("hz-theme")||"light"}catch{}</script>
-<link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="site.css">
-<script defer src="search.js"></script><script defer src="site.js"></script></head>
+<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem("hz-theme")||"light"}catch{}</script>
+<link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="site.css?v=e4cf0ebc5a">
+<script defer src="search.js?v=cea5de04b7"></script><script defer src="site.js?v=f69532aed2"></script></head>
 <body><a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap head"><a class="brand" href="index.html"><img src="sun.svg" width="40" height="36" alt="">Haozhe Sun</a>
-<nav aria-label="主导航"><a href="index.html" >首页</a><a href="notes.html" aria-current="page">学习笔记</a><a href="about.html" >关于</a></nav>
-<div class="actions"><button id="find" aria-label="搜索笔记" title="搜索笔记 (⌘ K)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-search"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
+<button class="icon" id="menu" aria-expanded="false" aria-controls="main-nav" aria-label="展开导航"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-menu"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-close"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+<nav id="main-nav" aria-label="主导航"><a href="index.html" >首页</a><a href="notes.html" aria-current="page">学习笔记</a><a href="research.html" >研究内容</a><a href="ideas.html" >奇思妙想</a><a href="about.html" >关于我</a></nav>
+<div class="actions"><button id="find" aria-label="全站搜索" title="全站搜索 (⌘ K)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-search"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
 <button class="icon" id="night" aria-label="切换深浅色" title="切换深浅色"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-moon"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg></button></div></div></header>
 <main id="main" class="wrap">
       <div class="reading" data-reading="field-tensor">
@@ -223,4 +224,4 @@ T_{[a_1\ldots a_l]}S^{a_1\ldots a_l}
         </div>
       </div></main>
 <footer class="wrap"><span>© 2026 Haozhe Sun</span><span>孙浩哲 · haozhesun.com</span></footer>
-<dialog id="search" aria-label="搜索笔记"><div class="searchbar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-search"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg><input type="search" id="query" aria-label="搜索全部笔记" placeholder="搜索标题、关键词或公式…" autocomplete="off"/><button data-dismiss class="icon" aria-label="关闭搜索"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-close"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="hits" aria-live="polite"></div></dialog></body></html>
+<dialog id="search" aria-label="全站搜索"><div class="searchbar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-search"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg><input type="search" id="query" aria-label="全站搜索" placeholder="搜索标题、关键词或公式…" autocomplete="off"/><button data-dismiss class="icon" aria-label="关闭搜索"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic i-close"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div id="hits" aria-live="polite"></div></dialog></body></html>

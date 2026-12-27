@@ -87,7 +87,8 @@ footer{color:var(--sub);font-size:.84rem;padding:2.2rem 0;margin-top:2.4rem!impo
 .filters button[aria-pressed=true]{background:var(--tint);color:var(--blue)}
 .about{max-width:42rem;margin:auto}
 .about h1{margin-top:1.4rem}
-.about em{font-weight:400;color:var(--muted);font-size:.68em;margin-left:.35em}
+.about h1 em{font-weight:400;color:var(--muted);font-size:.68em;margin-left:.35em;white-space:nowrap}
+.about article h2{margin-top:1.3em}
 .reading{display:grid;grid-template-columns:15rem minmax(0,43rem);column-gap:clamp(2.2rem,6vw,5.8rem);padding-top:3.5rem}
 aside{align-self:start;position:sticky;top:2.2rem;max-height:calc(100dvh - 4rem);overflow:auto;scrollbar-width:thin}
 aside a{padding:.61rem .45rem;font-size:.91rem;line-height:1.55;display:flex;gap:.7rem;color:var(--muted);border-radius:.42rem}
@@ -213,9 +214,27 @@ article .heading-collapse-indicator{display:none}
 .emblem{width:2.6rem;height:2.6rem;color:var(--blue);flex:none;margin-top:.1rem}
 .interests h3{font:600 1.12rem/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 .interests p,.collection-text>span{font-size:.952rem;line-height:1.8;color:var(--muted);margin-top:.34rem}
-.highlights{padding-top:3.35rem}
-.highlights .section-head a{margin-left:auto;color:var(--blue);font-size:.92rem}
-.highlights .section-head a:hover{text-decoration:underline;text-underline-offset:4px}
+.interests p{text-wrap:balance}
+@media(min-width:1031px){
+  .interests ul{grid-template-columns:1fr 1.1fr 1fr}
+}
+.highlights{margin-top:3.35rem;position:relative}
+.highlights [role=tablist]{display:flex;align-items:center;gap:2rem}
+.highlights [role=tab]{position:relative;font:600 1.55rem/1.4 var(--serif);letter-spacing:.03em;padding:0 0 1rem;color:var(--muted)}
+.highlights [role=tab]:hover,.highlights [aria-selected=true]{color:var(--blue)}
+.highlights [aria-selected=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--blue)}
+.show-all{position:absolute;top:.26rem;right:0;color:var(--blue);font-size:.92rem}
+.show-all:hover{text-decoration:underline;text-underline-offset:4px}
+.highlights [role=tabpanel]>:is(.collections,.entries)~:is(.collections,.entries){border-top:0}
+.section-intro{display:flex;gap:1.65rem;align-items:center;justify-content:space-between}
+.section-art{color:var(--blue);width:9.2rem;flex:none}
+.section-intro p{line-height:1.8;color:var(--text)}
+.section-intro div>span{display:block;font-size:.94rem;color:var(--muted);margin-top:.38rem}
+.highlights .section-intro{justify-content:flex-start;border-block:1px solid var(--rule);padding:1.25rem 0}
+.archive .section-intro{padding:2rem 0;gap:3rem}
+.archive .section-intro h1{margin-bottom:1.3rem}
+.archive .section-intro p{font-size:1.1rem}
+.archive .section-art{width:42%;max-width:27rem}
 .collections{border-top:1px solid var(--rule)}
 .collection-link{display:flex;gap:1.65rem;align-items:center;padding:1.15rem 0;border-bottom:1px solid var(--rule)}
 .cover{width:9.2rem;flex:none;display:grid;place-items:center;overflow:hidden;color:var(--blue)}
@@ -268,7 +287,14 @@ article .heading-collapse-indicator{display:none}
   .interests li+li{border-top:1px solid var(--rule)}
   .emblem{margin-top:.1rem;width:2.15rem;height:2.15rem}
   .interests p{margin-top:.22rem}
-  .highlights{padding-top:1.25rem}
+  .highlights{margin-top:1.9rem}
+  .highlights [role=tablist]{gap:clamp(.8rem,3.8vw,1.6rem)}
+  .highlights [role=tab]{font-size:clamp(.96rem,4.5vw,1.26rem);padding-bottom:.85rem;letter-spacing:0}
+  .show-all{font-size:clamp(.775rem,3.5vw,.9rem);top:.07rem}
+  .highlights .section-intro{gap:1rem;min-height:9rem}
+  .highlights .section-art{width:4.8rem}
+  .archive .section-intro{flex-direction:column;align-items:stretch;padding:.25rem 0}
+  .archive .section-art{width:min(88%,22rem);align-self:center}
   .collection-link{display:grid;grid-template-columns:4.8rem 1fr;gap:.5rem 1rem;align-items:start}
   .collection-link .cover{width:100%;margin-top:.3rem;grid-row:span 2}
   .collection-text strong{font-size:1.1rem}
@@ -282,21 +308,37 @@ article .heading-collapse-indicator{display:none}
   .series .overline{gap:.6rem}
   nav{gap:.86rem}
 }
-@media(max-width:442px){
-  .head .brand{font-size:1.04rem;gap:.22rem}
-  .head nav{gap:.6rem}
-  .actions{margin-left:.4rem}
-  .head .icon,.head #find{width:1.84rem}
+
+/* Keep every section available when the full navigation no longer fits. */
+#menu,#menu[aria-expanded=false] .i-close,#menu[aria-expanded=true] .i-menu{display:none}
+@media(max-width:1050px){
+  .head nav{gap:1.45rem}
+  .actions{margin-left:1.45rem;gap:.5rem}
+  kbd{display:none}
 }
-@media(max-width:393px){
-  .brand img{display:none}
-  .head nav{gap:.55rem}
-  .head .brand{font-size:.98rem}
+@media(max-width:910px){
+  .head nav{gap:1.08rem}
+  .head .brand{font-size:1.27rem}
+  #find{border:none}
+  #find span{display:none}
 }
-@media(max-width:352px){
-  .head .brand{font-size:.89rem}
-  .head nav{gap:.48rem;font-size:.828rem}
-  .head .icon,.head #find{width:1.63rem}
-  .actions{margin-left:.2rem}
+@media(max-width:760px){
+  header{position:relative;z-index:3}
+  .head{height:auto;min-height:64px;flex-wrap:wrap}
+  .head .brand{font-size:1.25rem;gap:.38rem}
+  .brand img{display:block;width:1.8rem}
+  .actions{margin-left:auto;gap:0}
+  .head .icon,.head #find{width:2.55rem;height:2.55rem;justify-content:center}
+  #night{margin-right:0}
+  .head .ic{width:1.24rem;height:1.24rem}
+  .head nav{width:100%;height:auto;order:3;overflow-x:auto;padding:.5rem 0;justify-content:space-between;gap:.6rem;font-size:.88rem}
+  .js #menu{display:flex;order:2;margin-right:-.56rem}
+  .js #menu[aria-expanded=false]+nav{display:none}
+  .js .head nav{position:absolute;top:100%;left:0;display:grid;gap:0;background:var(--surface);border-block:1px solid var(--rule);padding:.55rem 5.5%;font-size:1rem;box-shadow:0 .7rem 1rem #0c22300a;justify-content:stretch}
+  .js .head nav a{padding:.7rem .5rem}
+  .js .head nav a[aria-current]{background:var(--tint);border-radius:.3rem}
+  .head nav [aria-current]:after{display:none}
+  .about h1{font-size:clamp(1.8rem,8vw,2.6rem)}
+  .about article h2{font-size:clamp(1.14rem,5.2vw,1.45rem)}
 }
 

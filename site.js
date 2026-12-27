@@ -5,6 +5,49 @@ const store = {
   set(key,val){try{localStorage.setItem('hz-'+key,JSON.stringify(val))}catch{}}
 }
 const root=document.documentElement
+const menu=$('#menu'), nav=$('#main-nav')
+function toggleMenu(open){
+  menu.setAttribute('aria-expanded',String(open))
+  menu.setAttribute('aria-label',open?'收起导航':'展开导航')
+}
+menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true')
+for(const event of ['focusin','click'])document.addEventListener(event,ev=>{
+  if(!nav.contains(ev.target) && !menu.contains(ev.target))toggleMenu(false)
+})
+nav.onclick=()=>toggleMenu(false)
+document.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){
+    toggleMenu(false)
+    menu.focus()
+  }
+})
+window.matchMedia('(max-width:760px)').addEventListener('change',()=>toggleMenu(false))
+
+const tabs=$$('[role="tab"]')
+function showSection(selected){
+  for(const tab of tabs){
+    const visible=selected===tab
+    tab.setAttribute('aria-selected',String(visible))
+    tab.tabIndex=visible?0:-1
+    document.getElementById(tab.getAttribute('aria-controls')).hidden=!visible
+  }
+}
+tabs.forEach((tab,i)=>{
+  tab.onclick=ev=>{
+    if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return
+    ev.preventDefault()
+    showSection(tab)
+  }
+  tab.onkeydown=ev=>{
+    const next={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1,' ':i}[ev.key]
+    if(next===undefined)return
+    ev.preventDefault()
+    const selected=tabs[(next+tabs.length)%tabs.length]
+    showSection(selected)
+    selected.focus()
+  }
+})
+
 $('#night').onclick=()=>{
   root.dataset.theme = root.dataset.theme==='dark'?'light':'dark'
   try{localStorage.setItem('hz-theme',root.dataset.theme)}catch{}
@@ -75,9 +118,9 @@ function results(){
   }
   for(const n of notes) {
     const text=n.text.replace(/\s+/g,' '), at=text.toLowerCase().indexOf(key)
-    if(key&&at<0&&![n.title,n.summary,n.topic,n.seriesName].join(' ').toLowerCase().includes(key)) continue
+    if(key&&at<0&&![n.title,n.summary,n.topic,n.seriesName,n.sectionName].join(' ').toLowerCase().includes(key)) continue
     const row=document.createElement('a'),title=document.createElement('strong'),desc=document.createElement('span')
-    const label=n.kind==='collection'?'专题':n.seriesName
+    const label=n.kind==='collection'?'专题':n.seriesName||n.sectionName
     title.textContent=(label?label+' · ':'')+(n.chapter?String(n.chapter).padStart(2,'0')+'   ':'')+n.title
     row.href=n.slug+'.html'
     if(key&&at>=0) {
@@ -89,7 +132,7 @@ function results(){
     row.append(title,desc)
     out.append(row)
   }
-  if(!out.children.length)out.textContent=key?'没有匹配的笔记，换一个关键词试试。':'还没有收录笔记。'
+  if(!out.children.length)out.textContent=key?'没有匹配的内容，换一个关键词试试。':'还没有收录文章。'
 }
 $('#find').onclick=()=>{input.value='';results();modal.showModal();input.focus()}
 input.oninput=results
