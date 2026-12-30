@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" width="760" height="466" viewBox="0 0 760 466">
+<title id="title">WSe₂ 中的电子和空穴与双层石墨烯的感应电荷</title><desc id="description">电子与空穴相距 r。下方两层为双层石墨烯，电子附近出现正感应电荷，空穴附近出现负感应电荷。</desc>
+<style>
+:root{--paper:#fbfcfe;--edge:#dce4ef;--ink:#18243a;--gray:#516278;--line:#a5b4ca;--grid:#dfe6f1;--blue:#2458c2;--red:#ba481e;--teal:#05776f;--sky:#e5eeff;--layer:#eff4fa;--white:#fff;--base:#fff}
+@media(prefers-color-scheme:dark){:root{--paper:#151e2c;--edge:#32415a;--ink:#ecf2ff;--gray:#bac8dd;--line:#7386a4;--grid:#35445a;--blue:#8ab3ff;--red:#ffab80;--teal:#5be0c8;--sky:#243955;--layer:#223045;--base:#151e2c;--white:#101826}}
+text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.m,.it{font-family:"Times New Roman",Georgia,"Noto Serif",serif}
+.it{font-style:italic}
+path,line,polyline,polygon{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<rect x="1" y="1" width="758" height="464" rx="12" fill="var(--paper)" stroke="var(--edge)" stroke-width="2"/>
+<defs>
+<radialGradient id="neg"><stop offset="0%" stop-color="var(--blue)" stop-opacity="0.7"/><stop offset="32%" stop-color="var(--blue)" stop-opacity="0.51"/><stop offset="65%" stop-color="var(--blue)" stop-opacity="0.2"/><stop offset="100%" stop-color="var(--blue)" stop-opacity="0"/></radialGradient>
+<radialGradient id="pos"><stop offset="0%" stop-color="var(--red)" stop-opacity="0.72"/><stop offset="32%" stop-color="var(--red)" stop-opacity="0.53"/><stop offset="65%" stop-color="var(--red)" stop-opacity="0.22"/><stop offset="100%" stop-color="var(--red)" stop-opacity="0"/></radialGradient>
+<pattern id="hex" width="36" height="20.78" patternUnits="userSpaceOnUse" patternTransform="skewX(-24) scale(1 0.73)">
+    <path d="M0 0H6L12 10.39 6 20.78H0M12 10.39H24L30 0H36M24 10.39 30 20.78H36" stroke="var(--line)" stroke-width="1.3" fill="none"/></pattern>
+    <pattern id="tri" width="25" height="25" patternUnits="userSpaceOnUse" patternTransform="skewX(-25) scale(1 0.7)">
+    <circle cx="6" cy="6" r="2.3" fill="var(--blue)" opacity=".32"/><circle cx="18.5" cy="18.5" r="2.3" fill="var(--blue)" opacity=".32"/></pattern></defs>
+<path d="M109,378L626,378L726,268L726,274L626,384L109,384Z" stroke="none" stroke-width="0" fill="var(--gray)" opacity="0.49"/>
+<path d="M109,378L626,378L726,268L209,268Z" stroke="var(--line)" stroke-width="1.8" fill="var(--layer)" opacity="1"/>
+<path d="M109,378L626,378L726,268L209,268Z" stroke="none" stroke-width="0" fill="url(#hex)" opacity="0.72"/>
+<path d="M109,335L626,335L726,225L726,231L626,341L109,341Z" stroke="none" stroke-width="0" fill="var(--gray)" opacity="0.49"/>
+<path d="M109,335L626,335L726,225L209,225Z" stroke="var(--line)" stroke-width="1.8" fill="var(--layer)" opacity="1"/>
+<path d="M109,335L626,335L726,225L209,225Z" stroke="none" stroke-width="0" fill="url(#hex)" opacity="0.72"/>
+<path d="M109,174L626,174L726,64L726,70L626,180L109,180Z" stroke="none" stroke-width="0" fill="var(--blue)" opacity="0.49"/>
+<path d="M109,174L626,174L726,64L209,64Z" stroke="var(--blue)" stroke-width="1.8" fill="var(--sky)" opacity="1"/>
+<path d="M109,174L626,174L726,64L209,64Z" stroke="none" stroke-width="0" fill="url(#tri)" opacity="0.86"/>
+<ellipse cx="0" cy="0" rx="136" ry="53" fill="url(#pos)" stroke="none" stroke-width="0" opacity="1" transform="translate(277 280) skewX(-30)"/>
+<ellipse cx="0" cy="0" rx="62.4" ry="24.96" fill="none" stroke="var(--red)" stroke-width="1.7" opacity="0.53" transform="translate(277 280) skewX(-30)"/>
+<ellipse cx="0" cy="0" rx="100.10000000000001" ry="40.04" fill="none" stroke="var(--red)" stroke-width="1.7" opacity="0.53" transform="translate(277 280) skewX(-30)"/>
+<path d="M267.55,280L286.45,280" stroke="var(--red)" stroke-width="3.1" fill="none" opacity="1"/>
+<path d="M277,270.55L277,289.45" stroke="var(--red)" stroke-width="3.1" fill="none" opacity="1"/>
+<path d="M277,149L277,255" stroke="var(--gray)" stroke-width="2.1" fill="none" stroke-dasharray="6 7" opacity="1"/>
+<path d="M277,37L277,86" stroke="var(--line)" stroke-width="1.9" fill="none" stroke-dasharray="5 5" opacity="1"/>
+<ellipse cx="0" cy="0" rx="136" ry="53" fill="url(#neg)" stroke="none" stroke-width="0" opacity="1" transform="translate(556 280) skewX(-30)"/>
+<ellipse cx="0" cy="0" rx="62.4" ry="24.96" fill="none" stroke="var(--blue)" stroke-width="1.7" opacity="0.53" transform="translate(556 280) skewX(-30)"/>
+<ellipse cx="0" cy="0" rx="100.10000000000001" ry="40.04" fill="none" stroke="var(--blue)" stroke-width="1.7" opacity="0.53" transform="translate(556 280) skewX(-30)"/>
+<path d="M546.55,280L565.45,280" stroke="var(--blue)" stroke-width="3.1" fill="none" opacity="1"/>
+<path d="M556,149L556,255" stroke="var(--gray)" stroke-width="2.1" fill="none" stroke-dasharray="6 7" opacity="1"/>
+<path d="M556,37L556,86" stroke="var(--line)" stroke-width="1.9" fill="none" stroke-dasharray="5 5" opacity="1"/>
+<circle cx="277" cy="119" r="28" fill="var(--blue)" stroke="var(--base)" stroke-width="2.6" opacity="1"/>
+<path d="M264.4,119L289.6,119" stroke="var(--white)" stroke-width="4.06" fill="none" opacity="1"/>
+<circle cx="556" cy="119" r="28" fill="var(--red)" stroke="var(--base)" stroke-width="2.6" opacity="1"/>
+<path d="M543.4,119L568.6,119" stroke="var(--white)" stroke-width="4.06" fill="none" opacity="1"/>
+<path d="M556,106.4L556,131.6" stroke="var(--white)" stroke-width="4.06" fill="none" opacity="1"/>
+<text x="230" y="128" text-anchor="end" font-weight="600" font-size="26" fill="var(--blue)" class="" >电子</text>
+<text x="599" y="128" text-anchor="start" font-weight="600" font-size="26" fill="var(--red)" class="" >空穴</text>
+<path d="M277,39L556,39" stroke="var(--gray)" stroke-width="2.3" fill="none" opacity="1"/>
+<path d="M544.35,44.77L556,39L544.35,33.23" stroke="var(--gray)" stroke-width="2.3" fill="none" opacity="1"/>
+<path d="M288.65,33.23L277,39L288.65,44.77" stroke="var(--gray)" stroke-width="2.3" fill="none" opacity="1"/>
+<path d="M397,39L436,39" stroke="var(--paper)" stroke-width="9" fill="none" opacity="1"/>
+<text x="417" y="47" text-anchor="middle" font-weight="400" font-size="32" fill="var(--ink)" class="it" >r</text>
+<text x="27" y="97" text-anchor="start" font-weight="600" font-size="27" fill="var(--ink)" class="" >WSe₂</text>
+<path d="M29,112L119,112L154,125" stroke="var(--gray)" stroke-width="2" fill="none" opacity="1"/>
+<text x="29" y="307" text-anchor="start" font-weight="600" font-size="27" fill="var(--ink)" class="" >BLG</text>
+<path d="M30,332L80,332L93,332" stroke="var(--gray)" stroke-width="2" fill="none" opacity="1"/>
+<path d="M116,310L93,310L93,361L116,361" stroke="var(--gray)" stroke-width="2" fill="none" opacity="1"/>
+<path d="M725,64L747,64" stroke="var(--line)" stroke-width="1.7" fill="none" opacity="1"/>
+<path d="M725,225L747,225" stroke="var(--line)" stroke-width="1.7" fill="none" opacity="1"/>
+<path d="M737,64L737,225" stroke="var(--gray)" stroke-width="2.3" fill="none" opacity="1"/>
+<path d="M732.12,215.14L737,225L741.88,215.14" stroke="var(--gray)" stroke-width="2.3" fill="none" opacity="1"/>
+<path d="M741.88,73.86L737,64L732.12,73.86" stroke="var(--gray)" stroke-width="2.3" fill="none" opacity="1"/>
+<text x="724" y="175" text-anchor="end" font-weight="400" font-size="30" fill="var(--ink)" class="it" >d</text>
+<circle cx="163" cy="422" r="18" fill="var(--red)" stroke="none" stroke-width="0" opacity="0.17"/>
+<path d="M155.8,422L170.2,422" stroke="var(--red)" stroke-width="3.1" fill="none" opacity="1"/>
+<path d="M163,414.8L163,429.2" stroke="var(--red)" stroke-width="3.1" fill="none" opacity="1"/>
+<text x="193" y="431" text-anchor="start" font-weight="500" font-size="26" fill="var(--red)" class="" >正感应电荷</text>
+<circle cx="433" cy="422" r="18" fill="var(--blue)" stroke="none" stroke-width="0" opacity="0.17"/>
+<path d="M425.8,422L440.2,422" stroke="var(--blue)" stroke-width="3.1" fill="none" opacity="1"/>
+<text x="463" y="431" text-anchor="start" font-weight="500" font-size="26" fill="var(--blue)" class="" >负感应电荷</text>
+</svg>

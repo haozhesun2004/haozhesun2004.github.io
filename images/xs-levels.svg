@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" width="760" height="467" viewBox="0 0 760 467">
+<title id="title">连续态边与两个激子能级的移动</title><desc id="description">两种环境下从同一能量零点量起。图示连续态边下移，2s 和 1s 结合能均减小，两个光学能量的移动不同。</desc>
+<style>
+:root{--paper:#fbfcfe;--edge:#dce4ef;--ink:#18243a;--gray:#516278;--line:#a5b4ca;--grid:#dfe6f1;--blue:#2458c2;--red:#ba481e;--teal:#05776f;--sky:#e5eeff;--layer:#eff4fa;--white:#fff;--base:#fff}
+@media(prefers-color-scheme:dark){:root{--paper:#151e2c;--edge:#32415a;--ink:#ecf2ff;--gray:#bac8dd;--line:#7386a4;--grid:#35445a;--blue:#8ab3ff;--red:#ffab80;--teal:#5be0c8;--sky:#243955;--layer:#223045;--base:#151e2c;--white:#101826}}
+text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.m,.it{font-family:"Times New Roman",Georgia,"Noto Serif",serif}
+.it{font-style:italic}
+path,line,polyline,polygon{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<rect x="1" y="1" width="758" height="465" rx="12" fill="var(--paper)" stroke="var(--edge)" stroke-width="2"/>
+<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 10L10 0M9 11L11 9" stroke="var(--line)" stroke-width="1.6"/></pattern></defs>
+<text x="215" y="53" text-anchor="middle" font-weight="600" font-size="28" fill="var(--ink)" class="" >参考环境</text>
+<text x="565" y="53" text-anchor="middle" font-weight="600" font-size="28" fill="var(--ink)" class="" >屏蔽增强</text>
+<path d="M317,43L460,43" stroke="var(--gray)" stroke-width="2.4" fill="none" opacity="1"/>
+<path d="M449.25,48.33L460,43L449.25,37.67" stroke="var(--gray)" stroke-width="2.4" fill="none" opacity="1"/>
+<path d="M53,401L53,80" stroke="var(--gray)" stroke-width="2.6" fill="none" opacity="1"/>
+<path d="M57.88,89.86L53,80L48.12,89.86" stroke="var(--gray)" stroke-width="2.6" fill="none" opacity="1"/>
+<text x="31" y="99" text-anchor="middle" font-weight="400" font-size="30" fill="var(--ink)" class="it" >E</text>
+<path d="M114,79L316,79L316,110L114,110Z" stroke="none" stroke-width="0" fill="url(#hatch)" opacity="0.75"/>
+<path d="M464,146L666,146L666,177L464,177Z" stroke="none" stroke-width="0" fill="url(#hatch)" opacity="0.75"/>
+<path d="M114,110L316,110" stroke="var(--ink)" stroke-width="4.6" fill="none" opacity="1"/>
+<path d="M464,177L666,177" stroke="var(--ink)" stroke-width="4.6" fill="none" opacity="1"/>
+<path d="M316,110L464,177" stroke="var(--ink)" stroke-width="2.7" fill="none" stroke-dasharray="7 7" opacity="0.84"/>
+<text x="349" y="94" text-anchor="start" font-weight="500" font-size="24" fill="var(--ink)" class="" >连续态边</text>
+<path d="M114,212L316,212" stroke="var(--teal)" stroke-width="4.6" fill="none" opacity="1"/>
+<path d="M464,245L666,245" stroke="var(--teal)" stroke-width="4.6" fill="none" opacity="1"/>
+<path d="M316,212L464,245" stroke="var(--teal)" stroke-width="2.7" fill="none" stroke-dasharray="7 7" opacity="0.84"/>
+<text x="102" y="221" text-anchor="end" font-weight="600" font-size="29" fill="var(--teal)" class="m" >2s</text>
+<text x="678" y="254" text-anchor="start" font-weight="600" font-size="29" fill="var(--teal)" class="m" >2s</text>
+<path d="M114,339L316,339" stroke="var(--blue)" stroke-width="4.6" fill="none" opacity="1"/>
+<path d="M464,346L666,346" stroke="var(--blue)" stroke-width="4.6" fill="none" opacity="1"/>
+<path d="M316,339L464,346" stroke="var(--blue)" stroke-width="2.7" fill="none" stroke-dasharray="7 7" opacity="0.84"/>
+<text x="102" y="348" text-anchor="end" font-weight="600" font-size="29" fill="var(--blue)" class="m" >1s</text>
+<text x="678" y="355" text-anchor="start" font-weight="600" font-size="29" fill="var(--blue)" class="m" >1s</text>
+<path d="M150,117L150,205" stroke="var(--teal)" stroke-width="2.6" fill="none" opacity="1"/>
+<path d="M145.12,195.14L150,205L154.88,195.14" stroke="var(--teal)" stroke-width="2.6" fill="none" opacity="1"/>
+<path d="M154.88,126.86L150,117L145.12,126.86" stroke="var(--teal)" stroke-width="2.6" fill="none" opacity="1"/>
+<text x="165" y="168" text-anchor="start" font-weight="400" font-size="29" fill="var(--teal)" class="it" >E<tspan baseline-shift="sub" font-size="20.88">b,2s</tspan></text>
+<path d="M282,220L282,331" stroke="var(--gray)" stroke-width="2.6" fill="none" opacity="1"/>
+<path d="M277.12,321.14L282,331L286.88,321.14" stroke="var(--gray)" stroke-width="2.6" fill="none" opacity="1"/>
+<path d="M286.88,229.86L282,220L277.12,229.86" stroke="var(--gray)" stroke-width="2.6" fill="none" opacity="1"/>
+<text x="263" y="285.5" text-anchor="end" font-weight="400" font-size="31" fill="var(--ink)" class="it" >S</text>
+<path d="M500,184L500,238" stroke="var(--teal)" stroke-width="2.6" fill="none" opacity="1"/>
+<path d="M495.12,228.14L500,238L504.88,228.14" stroke="var(--teal)" stroke-width="2.6" fill="none" opacity="1"/>
+<path d="M504.88,193.86L500,184L495.12,193.86" stroke="var(--teal)" stroke-width="2.6" fill="none" opacity="1"/>
+<text x="515" y="218" text-anchor="start" font-weight="400" font-size="29" fill="var(--teal)" class="it" >E<tspan baseline-shift="sub" font-size="20.88">b,2s</tspan></text>
+<path d="M632,253L632,338" stroke="var(--gray)" stroke-width="2.6" fill="none" opacity="1"/>
+<path d="M627.12,328.14L632,338L636.88,328.14" stroke="var(--gray)" stroke-width="2.6" fill="none" opacity="1"/>
+<path d="M636.88,262.86L632,253L627.12,262.86" stroke="var(--gray)" stroke-width="2.6" fill="none" opacity="1"/>
+<text x="613" y="305.5" text-anchor="end" font-weight="400" font-size="31" fill="var(--ink)" class="it" >S</text>
+<path d="M53,405L709,405" stroke="var(--gray)" stroke-width="2" fill="none" opacity="1"/>
+<path d="M53,363L53,386" stroke="var(--paper)" stroke-width="7" fill="none" opacity="1"/>
+<path d="M53,386L53,382L61,377L45,372L53,367L53,361" stroke="var(--gray)" stroke-width="2.4" fill="none" opacity="1"/>
+<text x="380" y="444" text-anchor="middle" font-weight="400" font-size="24" fill="var(--gray)" class="" >以各自的基态为能量零点</text>
+<text x="36" y="414" text-anchor="middle" font-weight="400" font-size="24" fill="var(--gray)" class="m" >0</text>
+</svg>
